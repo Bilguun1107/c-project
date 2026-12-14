@@ -54,6 +54,7 @@ static void usage(const char *prog) {
     fprintf(stderr, "usage:\n");
     fprintf(stderr, "  %s add <task text>\n", prog);
     fprintf(stderr, "  %s list\n", prog);
+    fprintf(stderr, "  %s done <number>\n", prog);
 }
 
 int main(int argc, char *argv[]) {
@@ -95,6 +96,20 @@ int main(int argc, char *argv[]) {
         }
         for (int i = 0; i < n; i++)
             printf("%d. [%c] %s\n", i + 1, tasks[i].done ? 'x' : ' ', tasks[i].text);
+
+    } else if (strcmp(argv[1], "done") == 0) {
+        if (argc < 3) {
+            usage(argv[0]);
+            return 1;
+        }
+        int num = atoi(argv[2]);
+        if (num < 1 || num > n) {
+            fprintf(stderr, "no such task: %s\n", argv[2]);
+            return 1;
+        }
+        tasks[num - 1].done = 1;
+        if (save_tasks(tasks, n) != 0) return 1;
+        printf("done: %s\n", tasks[num - 1].text);
 
     } else {
         usage(argv[0]);
