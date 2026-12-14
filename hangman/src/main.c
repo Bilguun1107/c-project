@@ -8,7 +8,10 @@
 
 static const char *words[] = {
     "gentoo", "kernel", "compiler", "terminal", "pointer",
-    "wired", "glitch", "network", "binary", "portage"
+    "wired", "glitch", "network", "binary", "portage",
+    "bomboclat", "adit", "bilguun", "linux", "honeypot",
+    "nmap", "tor", "librewolf", "wireshark", "malware",
+
 };
 #define NUM_WORDS (sizeof words / sizeof words[0])
 
